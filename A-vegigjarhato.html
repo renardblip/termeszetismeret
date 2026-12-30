@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Egy forró nap a paradicsommal</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f1ea;color:#23301f;font:17px/1.5 system-ui,"Segoe UI",sans-serif}
+main{max-width:460px;margin:0 auto;padding:0 14px 60px;background:#fffdf7;min-height:100vh}
+.meta{font-size:13px;color:#5d6456;padding:10px 0 0;margin:0}
+h1{font-size:21px;margin:6px 0 8px}h2{font-size:19px;margin:14px 0 6px}
+#stage{position:sticky;top:0;background:#fffdf7;padding:6px 0;z-index:2;border-bottom:1px solid #dcd8c9}
+#stage svg{width:100%;display:block}
+#chain{font-size:14px;font-weight:600;text-align:center;padding:5px 2px 2px}
+#chain b{background:#ffe49a;border-radius:6px;padding:0 8px}
+.n{background:#eaf1e2;border-radius:14px;padding:9px 13px;margin:9px 0}
+.n:before{content:"🔊 ";font-size:14px}
+.t{margin:9px 0;padding:0 2px}.r{border-left:4px solid #7a5ba8;padding:4px 0 4px 11px;margin:9px 0}
+.q{font-weight:600;margin:12px 0 6px}.small{font-size:14px;color:#565d50}
+button{font:inherit;font-size:16px;text-align:left;display:block;width:100%;min-height:46px;margin:7px 0;padding:9px 14px;border:1.5px solid #a9b39e;border-radius:14px;background:#fff;color:inherit;cursor:pointer}
+button:hover{background:#f4f7ef}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #7a5ba8;outline-offset:2px}
+button.go{background:#2f6b36;border-color:#2f6b36;color:#fff;text-align:center;font-weight:600}
+button.go:hover{background:#275a2d}
+button[aria-pressed=true]{border-color:#2f6b36;background:#e3efdb}
+.nav{display:flex;gap:8px;margin-top:18px;border-top:1px solid #dcd8c9;padding-top:8px}.nav button{font-size:14px;text-align:center;min-height:44px;padding:6px}
+input[type=range]{width:100%;height:36px;accent-color:#2f6b36}.ends{display:flex;justify-content:space-between;font-size:14px}
+textarea{width:100%;min-height:74px;font:inherit;border:1.5px solid #a9b39e;border-radius:12px;padding:9px}
+.box{background:#f6f2fb;border-radius:14px;padding:6px 12px;margin:9px 0}
+.flow{stroke-dasharray:5 9;animation:flow 1s linear infinite}@keyframes flow{to{stroke-dashoffset:-14}}
+.up{animation:up 3.2s linear infinite;animation-delay:var(--d)}.dn{animation:dn 3.2s linear infinite;animation-delay:var(--d)}
+@keyframes up{0%{transform:translateY(0);opacity:0}12%,85%{opacity:1}100%{transform:translateY(-100px);opacity:0}}
+@keyframes dn{0%{transform:translateY(0);opacity:0}12%,85%{opacity:1}100%{transform:translateY(100px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}.up,.dn{animation:none;transform:translateY(var(--o))}}
+</style></head><body><main>
+<p class="meta">Kipróbálható vázlat a tanítás megítéléséhez. Nem a végleges felület. Hang még nincs: a 🔊 szöveg később elhangzik. A történet elképzelt példa: a hőfok és a sávok szemléltetnek, nem mért adatok.</p>
+<div id="stage"><div id="svg"></div><div id="chain"></div></div>
+<section id="feed" aria-live="polite"></section>
+<div class="nav"><button id="back">Vissza</button><button id="help">Nem világos</button></div>
+</main><script>
+'use strict';
+const $=q=>document.querySelector(q),feed=$('#feed');let tip='',only=null,scene,mi=0,seenHelp=[];
+const BL='#1769aa',LI='#7a3fb0';
+function gauge(x,v){if(v===false)return '';let o=`<text x="${x+86}" y="262" text-anchor="middle" font-size="11.5" fill="#23301f">a cukorkészítés sebessége</text>`;
+ if(v==null)return o+`<text x="${x+86}" y="286" text-anchor="middle" font-size="19" font-weight="700" fill="#8a5a00">?</text>`;
+ for(let i=0;i<6;i++)o+=`<rect x="${x+20+i*22}" y="270" width="19" height="14" rx="4" fill="${i<v?'#e29a1c':'#e9e4d4'}"/>`;return o}
+function kert(x,p){const big=!p.soil,s=p.sun;let o=`<g data-k="nap"><rect x="${x}" y="24" width="172" height="222" rx="12" fill="#d9ecf5"/>`;
+ for(let i=0;i<8;i++){const a=i*Math.PI/4,r=s+5,e=s+(s>15?15:9);o+=`<line x1="${x+136+r*Math.cos(a)}" y1="${62+r*Math.sin(a)}" x2="${x+136+e*Math.cos(a)}" y2="${62+e*Math.sin(a)}" stroke="#e8a400" stroke-width="3.5" stroke-linecap="round"/>`}
+ o+=`<circle cx="${x+136}" cy="62" r="${s}" fill="#f7bd1d"/></g>`;
+ const wet=p.soil=='wet';
+ if(p.soil){o+=`<g data-k="talaj"><path d="M${x} 206h172v28a12 12 0 0 1-12 12h-148a12 12 0 0 1-12-12z" fill="${wet?'#5b3d26':'#cfab7a'}"/>`;
+  o+=wet?[24,60,102,146].map((q,i)=>`<path d="M${x+q} ${218+i%2*8}q4 6 0 9q-4-3 0-9" fill="#8fc4e8"/>`).join(''):`<path d="M${x+18} 206l8 15-7 12m50-27l-6 13 10 16m38-29l9 14-6 13m36-27l-7 18" stroke="#7d5a30" stroke-width="2" fill="none"/>`;
+  o+=`<text x="${x+86}" y="241" text-anchor="middle" font-size="11.5" font-weight="600" stroke="${wet?'#5b3d26':'#cfab7a'}" stroke-width="5" paint-order="stroke" fill="${wet?'#fff':'#3b2609'}">${wet?'nedves talaj':'száraz talaj'}</text></g>`}
+ const cx=x+66,by=big?246:206,k=big?1.45:1;
+ o+=`<g transform="translate(${cx} ${by}) scale(${k})"><path d="M0 0C-3-40 4-70 0-112" stroke="#3d7a35" stroke-width="5" fill="none"/>`;
+ for(const[a,b,r]of[[-20,-34,-24],[21,-48,24],[-21,-70,-20],[20,-86,26],[0,-112,90]])o+=`<ellipse cx="${a}" cy="${b}" rx="21" ry="9.5" transform="rotate(${r} ${a} ${b})" fill="#58a04a" stroke="#3d7a35"/>`;
+ o+=`<circle cx="-14" cy="-50" r="8" fill="#d8432f"/><circle cx="13" cy="-64" r="7" fill="#d8432f"/><circle cx="14" cy="-26" r="8" fill="#d8432f"/></g>`;
+ if(p.fok)o+=`<g data-k="ho"><rect x="${x+118}" y="118" width="48" height="66" rx="8" fill="#fff"/><rect x="${x+138}" y="124" width="8" height="38" rx="4" fill="#eee" stroke="#777"/><rect x="${x+139.5}" y="${p.fok>30?129:144}" width="5" height="${p.fok>30?33:18}" fill="#cf3a27"/><circle cx="${x+142}" cy="162" r="6" fill="#cf3a27"/><text x="${x+142}" y="180" text-anchor="middle" font-size="11.5" font-weight="600" fill="#23301f">${p.fok} °C</text></g>`;
+ if(p.mini)o+=`<rect x="${x+66}" y="145" width="46" height="28" rx="5" fill="none" stroke="#23301f" stroke-width="2.5" stroke-dasharray="5 4"/><text x="${x+86}" y="44" text-anchor="middle" font-size="12" font-weight="600" fill="#23301f">ezt a levelet nézzük</text>`;
+ return o}
+function nyilas(x,p){const c=x+86,h=p.w/2;let o=`<rect x="${x}" y="24" width="172" height="222" rx="12" fill="#e4f1f8"/><path d="M${x} 134h172v100a12 12 0 0 1-12 12h-148a12 12 0 0 1-12-12z" fill="#e6f2d8"/>`;
+ o+=`<path d="M${x} 122h${86-h-9}a9 13 0 0 1 0 26h-${86-h-9}z M${x+172} 122h-${86-h-9}a9 13 0 0 0 0 26h${86-h-9}z" fill="#58a04a"/>`;
+ o+=`<text x="${x+8}" y="40" font-size="11.5" fill="#39505c">levegő</text><text x="${x+8}" y="202" font-size="11.5" fill="#3b5a2b">a levél belseje</text>`;
+ if(p.er)o+=`<path d="M${x} 176H${x+70}Q${x+84} 176 ${x+86} 160" stroke="#b9dcf2" stroke-width="13" fill="none"/><path d="M${x} 176H${x+70}Q${x+84} 176 ${x+86} 160" class="flow" stroke="${BL}" stroke-width="4" fill="none"/><text x="${x+8}" y="164" font-size="11.5" font-weight="600" fill="${BL}">víz a szár felől →</text>`;
+ const n=Math.max(p.w<5?0:1,Math.round(p.w/9)),f=p.fast?1.6:1,dur=3.2/f;
+ const flow=(m,col,sh,cls,y)=>{let r='';for(let i=0;i<m;i++){const off=(i%2?1:-1)*Math.min(h*.45,9)*.55+(cls=='up'?-1:1)*h*.42,d=-(i+.4)*dur/m,t=(i+.5)*100/m;r+=`<g class="${cls}" style="--d:${d}s;--o:${cls=='up'?-t:t}px;animation-duration:${dur}s"><g transform="translate(${c+off} ${y})">${sh=='d'?`<rect x="-4" y="-4" width="8" height="8" transform="rotate(45)" fill="${col}"/>`:`<circle r="4.4" fill="${col}"/>`}</g></g>`}return r};
+ if(p.viz&&only!='c')o+=flow(Math.round(n*f),BL,'d','up',186);
+ if(p.co2&&only!='v')o+=flow(n,LI,'c','dn',86);
+ if(p.viz)o+=`<g data-k="viz"><rect x="${x+3}" y="58" width="54" height="30" fill="transparent"/><rect x="${x+9}" y="69" width="8" height="8" transform="rotate(45 ${x+13} 73)" fill="${BL}"/><text x="${x+22}" y="77" font-size="11.5" font-weight="600" fill="${BL}">vízgőz ↑</text></g>`;
+ if(p.co2)o+=`<g data-k="co2"><rect x="${x+90}" y="28" width="80" height="32" fill="transparent"/><circle cx="${x+86}" cy="48" r="4.4" fill="${LI}"/><text x="${x+94}" y="52" font-size="11.5" font-weight="600" fill="${LI}">szén-dioxid ↓</text></g>`;
+ if(p.k)o+=`<circle cx="${x+128}" cy="76" r="17" fill="#ffe49a"/><text x="${x+128}" y="83" text-anchor="middle" font-size="20" font-weight="700" fill="#6b4500">?</text>`;
+ if(p.eq)o+=`<rect x="${x+7}" y="208" width="158" height="28" rx="8" fill="#fff"/><text x="${c}" y="226" text-anchor="middle" font-size="12" font-weight="600" fill="#23301f">${p.eq===1?'víz + szén-dioxid → cukor':p.eq}</text>`;
+ return o}
+function ut(k){let o=`<svg viewBox="0 0 360 292" role="img" aria-label="${['A víz útja a talajból a gyökéren és a száron át a levelekig','A levelekből vízgőz száll a levegőbe','Egy levél nagyítva, rajta parányi nyílások'][k-1]}"><rect x="4" y="4" width="352" height="284" rx="12" fill="#d9ecf5"/><path d="M4 200h352v76a12 12 0 0 1-12 12H16a12 12 0 0 1-12-12z" fill="#7a573a"/>`;
+ o+='<g stroke="#e8d9b8" stroke-width="4" fill="none"><path d="M110 200v45M110 214l-34 30M110 222l36 34M76 244l-16 4M146 256l16 2"/></g><path d="M110 200V70" stroke="#3d7a35" stroke-width="8" fill="none"/>';
+ for(const[a,b,q]of[[80,152,20],[142,128,-20],[78,104,24],[140,82,-24],[110,62,90]])o+=`<ellipse cx="${a}" cy="${b}" rx="30" ry="14" transform="rotate(${q} ${a} ${b})" fill="#58a04a" stroke="#3d7a35"/>`;
+ o+=`<g class="flow" stroke="${BL}" stroke-width="3.5" fill="none"><path d="M60 248L76 244L110 214V70"/><path d="M162 258L146 256L110 222"/><path d="M110 165L80 152M110 139L142 128M110 117L78 104M110 94L140 82"/></g>`;
+ if(k<3)o+='<g font-size="13" font-weight="600" fill="#23301f"><text x="196" y="132">← levél</text><text x="122" y="184">← szár</text><text x="180" y="236" fill="#fff">← gyökér</text><text x="272" y="272" fill="#fff">talaj</text></g>';
+ if(k==2){[[66,88],[54,136],[158,112],[154,64],[96,44]].forEach(([a,b],i)=>o+=`<g class="up" style="--d:-${i*.6}s;--o:-30px"><g transform="translate(${a} ${b+30})"><rect x="-4" y="-4" width="8" height="8" transform="rotate(45)" fill="${BL}"/></g></g>`);o+=`<text x="196" y="52" font-size="13" font-weight="600" fill="${BL}">vízgőz a levegőbe</text>`}
+ if(k==3){o+='<rect x="111" y="110" width="62" height="36" rx="6" fill="none" stroke="#23301f" stroke-width="2.5" stroke-dasharray="5 4"/><path d="M173 110L236 62M173 146L236 214" stroke="#23301f" stroke-width="1.5"/><circle cx="268" cy="138" r="80" fill="#6aae5a" stroke="#23301f" stroke-width="2.5"/><path d="M190 150Q260 138 346 120M236 143L262 92M270 137L300 184M240 143L246 190" stroke="#b9dcf2" stroke-width="5" fill="none"/>';
+  for(const[a,b]of[[228,108],[292,100],[320,152],[268,168],[216,176],[290,206],[250,72]])o+=`<ellipse cx="${a}" cy="${b}" rx="9" ry="5" fill="#e4f1f8" stroke="#2f6b36" stroke-width="3"/>`;
+  o+='<g font-size="13" font-weight="600" fill="#23301f"><text x="268" y="38" text-anchor="middle">a levél, nagyítva</text><text x="268" y="244" text-anchor="middle" fill="#fff">parányi nyílások</text></g>'}
+ return o+'</svg>'}
+function draw(s){scene=s;if(s.ut){$('#svg').innerHTML=ut(s.ut);return}if(s=='ablak'){$('#svg').innerHTML=ablak();return}
+ let o='<svg viewBox="0 0 360 292" role="img" aria-label="'+(s.alt||'A két kép egymás mellett')+'"><defs><clipPath id="a"><rect x="4" y="24" width="172" height="222" rx="12"/></clipPath><clipPath id="b"><rect x="184" y="24" width="172" height="222" rx="12"/></clipPath></defs>';
+ [[4,s.L,'a'],[184,s.R,'b']].forEach(([x,p,c])=>{if(!p)return;o+=`<g opacity="${p.dim?.28:1}"><text x="${x+86}" y="16" text-anchor="middle" font-size="14" font-weight="700" fill="#23301f">${p.c}</text><g clip-path="url(#${c})">${p.w!=null?nyilas(x,p):kert(x,p)}</g>${gauge(x,p.v)}</g>`});
+ $('#svg').innerHTML=o+'</svg>';
+ $('#svg').querySelectorAll('[data-k]').forEach(g=>{const k=g.dataset.k;if(k=='viz'||k=='co2'){g.style.cursor='pointer';g.onclick=()=>{const w=k=='viz'?'v':'c';only=only==w?null:w;draw(scene)}}else if(s.tap){g.style.cursor='pointer';g.onclick=()=>s.tap(k)}})}
+function ablak(){let o='<svg viewBox="0 0 360 292" role="img" aria-label="Szoba télen, nyitott ablakkal"><rect x="4" y="24" width="172" height="222" rx="12" fill="#cfe0ee"/><rect x="184" y="24" width="172" height="222" rx="12" fill="#fbe7cf"/><rect x="170" y="24" width="20" height="70" fill="#a88763"/><rect x="170" y="176" width="20" height="70" fill="#a88763"/><path d="M190 94L250 74V156L190 176z" fill="#e9f5fb" stroke="#7b5c39" stroke-width="5"/>';
+ o+='<text x="20" y="48" font-size="14" font-weight="700" fill="#23415c">kint: tél</text><text x="272" y="48" font-size="14" font-weight="700" fill="#5e3a10">a szoba</text>';
+ for(const[a,b]of[[30,60],[70,200],[120,90],[50,140],[130,220]])o+=`<text x="${a}" y="${b+20}" font-size="17" fill="#fff">❄</text>`;
+ o+='<path d="M300 186H96m12-9l-13 9 13 9" stroke="#c05a10" stroke-width="5" fill="none"/><text x="250" y="210" font-size="13" font-weight="700" fill="#9a4306">meleg</text>';
+ return o.replace('M300 186H96m12-9l-13 9 13 9','M300 160H96m12-9l-13 9 13 9').replace('y="210"','y="182"')+'<path d="M60 118H240m-12-9l13 9-13 9" stroke="#0f7568" stroke-width="5" fill="none"/><text x="22" y="106" font-size="13" font-weight="700" fill="#0b5a50">friss levegő</text></svg>'}
+const add=(cls,h)=>{const d=document.createElement('div');d.className=cls;d.innerHTML=h;feed.append(d);d.scrollIntoView({block:'nearest'});return d};
+const N=h=>add('n',h),T=h=>add('t',h),R=h=>add('r',h),Q=h=>add('q',h);
+function btn(label,f,go){const b=document.createElement('button');b.innerHTML=label;if(go)b.className='go';b.onclick=()=>f(b);feed.append(b);b.scrollIntoView({block:'nearest'});return b}
+const go=(f,l)=>btn(l||'Tovább',b=>{b.remove();f()},1);
+function pick(opts,f){const bs=opts.map(([l,v])=>btn(l,b=>{bs.forEach(x=>x.setAttribute('aria-pressed',x==b));f(v,l,bs)}));return bs}
+const chain=h=>$('#chain').innerHTML=h;
+const slot=()=>{const d=document.createElement('div');d.className='r';d.hidden=true;feed.append(d);return h=>{d.hidden=false;d.innerHTML=h;d.scrollIntoView({block:'nearest'})}};
+function slide(from,f){const d=add('t','<input type="range" min="6" max="60" value="'+from+'" aria-label="A nyílás mérete"><div class="ends"><span>szűkebb</span><span>tágabb</span></div>');d.querySelector('input').oninput=e=>f(+e.target.value);return d}
+const C1='kevés a víz → <b>?</b> → lassabban készül a cukor',C2='kevés a víz → szűkül a nyílás → <b>?</b> → lassabban készül a cukor',C3='kevés a víz → szűkül a nyílás → kevesebb szén-dioxid jut be → lassabban készül a cukor';
+const de={c:'délelőtt 10',sun:13,v:5},du={c:'délután 2',sun:19,v:2};
+const deK={...de,soil:'wet',fok:24},duK={...du,soil:'dry',fok:34};
+const deN={...de,w:44,viz:1,co2:1,eq:1},duN={...du,w:14,viz:1,co2:0,k:1,eq:1};
+let tipL='',hist=[],own='';
+const next=(f,help)=>page(mi,f,help);
+function page(i,f,help){hist.push([i,f,help]);render()}
+function render(){const[i,f]=hist[hist.length-1];mi=i;only=null;feed.innerHTML=(i?'':'<h1>Egy forró nap a paradicsommal</h1>')+'<h2>'+TITLE[i]+'</h2>';f();$('#back').disabled=hist.length<2;$('#help').hidden=i==7;window.scrollTo(0,0)}
+const show=i=>page(i,M[i],HELP[i]);
+const TITLE=['1. Ugyanaz a növény, kétszer','2. Valami más is megváltozott','3. Hová tűnik a víz?','4. Délután kevés a víz','5. És mi lesz a cukorral?','6. Összeér a két szál','7. A következő nap','8. Most te mondod el'];
+const HELP=['A turmixgép árammal megy, de a turmix gyümölcsből lesz. A levéllel is így van: a fény működteti, de a cukor nem fényből lesz. Hogy miből, azt hamarosan meglátod.',
+'Ugyanazt a növényt figyeljük kétszer. A bal oldali kép a délelőtt, a jobb oldali a délután. Azt keressük, mi okozza a különbséget.',
+'Kövesd a kék vonalat ujjal: a talajból indul, felmegy a száron, és a levélben ér véget.',
+'Képzelj el egy lyukas vödröt! Délelőtt annyi vizet töltesz bele, amennyi kifolyik. Délután gyorsabban folyik, és alig van mit utánatölteni. Mit tennél a lyukkal?',
+null,null,'Csak egy dolgot változtattunk meg: a vizet. Indulj onnan, és menj végig a láncon!',null];
+const HELPZ='Ez ugyanaz a levél, csak nagyon közelről, átvágva. Fent a levegő, lent a levél belseje, a rés a nyílás. Koppints a kék vagy a lila feliratra, és csak azt az egyet mutatom!';
+const MINI={c:'itt járunk',sun:13,soil:'wet',mini:1,v:false};
+const CS={L:{...deN,co2:0,er:1,eq:'víz + ? → cukor'},R:MINI};
+const DU=w=>({...du,w,viz:1,fast:1,eq:1,v:false});
+const M=[
+()=>{chain('');draw({L:de});
+ T('Egyetlen kérdésnek járunk a végére. Bármikor megállhatsz, visszalapozhatsz, vagy megnyomhatod a <b>Nem világos</b> gombot.');
+ N('Képzeld el ezt a paradicsomot a kertben! Délelőtt tíz óra van, és süt rá a nap. A levelei a napfény energiájával cukrot készítenek. Ebből a cukorból él és növekszik a növény.');
+ T('A növény a napfény energiájával cukrot készít. Ez a <b>fotoszintézis</b>.');
+ go(()=>next(()=>{draw({L:de,R:{...du,v:null}});N('Délután kettőkor visszajövünk ugyanehhez a paradicsomhoz. A nap most még erősebben süt rá.');Q('Szerinted milyen gyorsan készül most a cukor?');let done;
+ pick([['gyorsabban, mint délelőtt','gy'],['ugyanolyan gyorsan','u'],['lassabban, mint délelőtt','l'],['nem tudom','n']],(v,l)=>{tip=v;tipL=l;if(!done){done=1;R('Megjegyeztem. Nézzük meg, mi történik!');go(()=>show(1))}})},HELP[0]))},
+()=>{chain('');draw({L:de,R:du});
+ N('Ennél a paradicsomnál délután lassabban készül a cukor. Pedig több a fény!');R(tip=='gy'?'Több fényből több cukrot várni teljesen érthető. Itt mégsem ez történt.':tip=='l'?'Így is lett. De vajon miért?':'Most már látod, mi történt. A kérdés az, hogy miért.');
+ T('<b>Több a fény, mégis lassabban készül a cukor. Miért?</b>');
+ go(()=>next(()=>{N('A fény tehát nem magyarázza meg, ami történt. Nézd végig a két képet! Mi más változott meg délutánra?');T('<span class="small">Nézelődj, ameddig szeretnél. A részletekre rá is koppinthatsz.</span>');const say=slot();
+ draw({L:deK,R:duK,tap:k=>say({talaj:'Délelőtt még nedves volt. Délutánra kiszáradt.',ho:'Ebben a példában délelőtt 24, délután 34 fok van.',nap:'Délután erősebben süt. Ezt már tudjuk.'}[k])});
+ go(()=>next(()=>{draw({L:deK,R:duK});N('Forróság van, és a talaj kiszáradt. Induljunk el a víz nyomában! Hogyan lehet a kevés vízből lassabb cukorkészítés?');chain(C1);go(()=>show(2))},HELP[1]))},HELP[1]))},
+()=>{chain(C1);draw({ut:1});
+ N('Először nézzük, hogyan jut vízhez a paradicsom reggel, nedves talajban! A gyökér felszívja a vizet. A víz a száron felfelé halad, és eljut a levelekig.');
+ go(()=>next(()=>{draw({ut:2});N('A levelekből a víz folyamatosan párolog. Vízgőz lesz belőle, és a levegőbe kerül. A vízgőz láthatatlan, ezért kék jelekkel rajzoljuk.');T('A felvett víznek általában csak kis része épül be a növény anyagaiba. A nagy része elpárolog.');
+ go(()=>next(()=>{draw({ut:3});N('De hol jut ki a levélből? Nagyítsunk rá egy levélre! A felszínén parányi nyílások vannak, szabad szemmel nem látszanak.');
+ go(()=>next(()=>{draw(CS);N('Most egyetlen nyílást nézünk, oldalról, átvágva. Alul érkezik a víz a szár felől. Egy része elpárolog, és a nyíláson kiszáll. Amíg a gyökér pótolni tudja, ez nem baj.');T('A levélben maradó vízből is készül cukor. De vízből egyedül nem lehet: kell még valami.');
+ go(()=>next(()=>{draw({L:{...deN,er:1},R:MINI});N('Ez a valami a szén-dioxid, egy gáz a levegőből. Ugyanezen a nyíláson jut be. A levél vízből és szén-dioxidból készíti a cukrot.');T('<b>Egy nyílás, két irány.</b> Kifelé vízgőz, befelé szén-dioxid. Két gáz cserélődik rajta, ezért a neve <b>gázcserenyílás</b>.');go(()=>show(3))},HELPZ))},HELPZ))},HELP[2]))},HELP[2]))},
+()=>{chain(C1);const P=w=>({L:deN,R:DU(w)});draw(P(44));
+ const explain=()=>next(()=>{draw(P(14));N('A növénnyel is ez történhet. Ha kevés a vize, a nyílásai szűkülhetnek, nagy szárazságban be is zárulhatnak. A szűkebb nyíláson lassabban fogy a víz.');chain(C2);go(()=>show(4))},HELP[3]);
+ N('Most nézzük a délutánt! Forró, száraz levegőben a víz általában gyorsabban párolog. Ha közben a talaj is száraz, a gyökér kevés vizet tud felvenni. A levél ilyenkor több vizet veszíthet, mint amennyit kap.');
+ T('<span class="small">A délutáni rajz most csak a vízgőzt mutatja.</span>');Q('Mit tennél a délutáni nyílással, hogy a levél kevesebb vizet veszítsen? Próbáld ki!');let say;
+ slide(44,w=>{draw(P(w));say(w>50?'Így még több vízgőz száll ki. Próbáld a másik irányba!':w<26?'Igen, a szűkebb résen kevesebb vízgőz fér ki.':'Figyeld a kék jeleket, miközben mozgatod!')});say=slot();
+ btn('Segíts',()=>say('Gondolj egy csapra: ha kisebb a nyílás, mennyi víz fér ki rajta? Húzd a csúszkát a „szűkebb” felé, és figyeld a kék jeleket!'));
+ go(explain,'Tovább a magyarázathoz')},
+()=>{chain(C2);const base={L:deN,R:duN};draw(base);
+ const ask=()=>N('A szűk nyílás lassítja a vízvesztést. A cukor viszont lassabban készül. Hogyan függ össze a kettő? Nézd a két képet, és gondold végig! Ráérsz.');ask();
+ btn('<b>Van egy ötletem</b>',()=>next(()=>{draw(base);ask();T('Mondd ki magadban, vagy írd le, ha szeretnéd.<textarea aria-label="A saját ötleted (nem kötelező)"></textarea>');
+  const g=go(()=>{g.remove();Q('Melyik áll legközelebb ahhoz, amire gondoltál?');let say,done;
+  pick([['Kevesebb szén-dioxid jut be a levélbe.','Igen, ez a hiányzó láncszem. És azt is meg tudod mondani, miért lassul le ettől a cukorkészítés? Gondold végig, aztán nézzük meg!'],['Kevesebb fény jut be a levélbe.','A fény a levél felszínét éri, ahhoz nem kell nyílás. Nézd meg a délelőtti képet: mi jár a nyíláson?'],['Bent marad a víz, és az lassítja le.','A víz tényleg lassabban fogy, de ez segít a levélnek. Nézd meg a délelőtti képet: csak a vízgőz jár a nyíláson?'],['Másra gondoltam.','Lehet benne valami, de ezt innen nem tudom megítélni. Vesd össze a délelőtti képpel: mi minden jár ott a nyíláson?']],v=>{say(v);if(!done){done=1;go(()=>show(5),'Nézzük meg!')}});say=slot()},'Mutasd a lehetőségeket');
+  btn('Segíts elindulni',helps)}));
+ btn('Segíts elindulni',helps);btn('Megnézem a magyarázatot',()=>show(5))},
+()=>{chain(C2);draw({L:deN,R:{...du,w:14,viz:1,co2:1,eq:1}});
+ N('Most már a szén-dioxidot is látod a délutáni képen. A szűk nyíláson abból is kevesebb jut be. Márpedig a cukor vízből és szén-dioxidból készül. Hiába süt erősen a nap: ha kevés szén-dioxid érkezik, lassabban készül a cukor.');
+ go(()=>next(()=>{draw({L:deN,R:{...du,w:14,viz:1,co2:1,eq:1}});chain(C3);T('Ebben a példában: <b>kevés a víz → szűkül a nyílás → kevesebb szén-dioxid jut be → lassabban készül a cukor</b>');T('Ugyanaz a szűk nyílás lassítja a vízvesztést és a cukorkészítést is, mert a vízgőz és a szén-dioxid ugyanott jár.');T('<span class="small">Nagy hőségben más is lassíthatja a növényt. Mi most ezt az egy okot követtük végig.</span>');go(()=>show(6))}))},
+()=>{chain('');const a={...duK,c:'tegnap délután 2'},b={...duK,c:'ma délután 2',soil:'wet',v:null};draw({L:a,R:b});
+ N('Képzeld el a következő napot: ugyanilyen forró és napos a délután. Egy dolog más: a paradicsomot hajnalban alaposan megöntözték. Most a tegnapi és a mai délutánt látod egymás mellett.');Q('Mire számítasz: ma milyen gyorsan készül a cukor a tegnap délutánihoz képest?');let say,done;
+ pick([['gyorsabban',1],['ugyanolyan gyorsan',0],['lassabban',0],['nem tudom',0]],v=>{say(v?'Végig tudod vezetni, miért? Aztán nézzük meg!':'Keresd meg, miben más a mai nap, és indulj el onnan! Aztán nézzük meg!');if(!done){done=1;go(()=>next(()=>{draw({L:{...du,c:a.c,w:14,viz:1,co2:1,eq:1},R:{...du,c:'ma (várakozás)',v:4,w:34,viz:1,co2:1,eq:1}});N('Nézzük meg mindkét napon ugyanazt a nyílást! Ha a gyökér ma több vizet tud felvenni, a nyílások tágabbak maradhatnak. Akkor több szén-dioxid juthat be, és a cukor gyorsabban készülhet, mint tegnap délután.');T('<b>Ugyanannyi a fény, de más a víz.</b> A különbség a víznél kezdődik, és a nyíláson át jut el a cukorig.');T('<span class="small">Ez várakozás, nem mérés. A nagy hőség öntözés mellett is lassíthatja a növényt.</span>');go(()=>show(7))},HELP[6]),'Nézzük meg!')}});say=slot()},
+()=>{chain('');$('#svg').innerHTML='';
+ btn('Megnézem újra a képet',b=>{chain(C3);draw({L:deN,R:{...du,w:14,viz:1,co2:1,eq:1}});b.remove()});
+ T('Napok óta nem esett, száraz a talaj. A szomszéd ezt mondja: <i>„Délután süt a legerősebben a nap, biztosan akkor készül a legtöbb cukor.”</i>');Q('Mit felelnél neki? Írd le, vagy mondd el hangosan!');T('<textarea aria-label="A saját válaszod"></textarea>').querySelector('textarea').oninput=e=>own=e.target.value;
+ go(()=>next(()=>{chain('');$('#svg').innerHTML='';if(own){const d=T('Ezt írtad: ');d.append(own)}
+ T('Egy lehetséges válasz: <i>„Nem biztos. Ha kevés a víz, a levél nyílásai szűkülhetnek. Így kevesebb víz vész el, de kevesebb szén-dioxid is juthat be. Emiatt lassabban készülhet a cukor, hiába erős a fény.”</i>');Q('Benne volt a tiédben is?');T(['mi történhet a nyílással','miből juthat be ezért kevesebb','miért számít ez a cukornak'].map(x=>'<label style="display:block;padding:7px 0"><input type="checkbox"> '+x+'</label>').join('')+'Ami kimaradt, azt egészítsd ki a saját szavaiddal!');
+ if(tipL)T('Az elején ezt tippelted: <b>'+tipL+'</b>. Most mit mondanál?');
+ N('Ebben a példában a szén-dioxid volt kevés, pedig fény volt bőven. Máskor más hiányozhat a növénynek. Legközelebb azt nézzük meg, hogyan lehet rájönni, hogy éppen mi.');
+ btn('Kíváncsi vagy, mitől szűkül a nyílás? <span class="small">(nem kötelező)</span>',b=>{b.remove();add('box','A nyílást két hajlékony sejt fogja közre. Ha sok víz van bennük, feszesek, és rés nyílik közöttük. Ha vizet veszítenek, elernyednek, és a rés összeszűkül. A nyíláson egyébként oxigén is távozik. Azt a rajzokról elhagytuk, hogy könnyebb legyen követni a másik kettőt.')})}),'Összevetem egy lehetséges válasszal')}];
+function helps(){const back={L:deN,R:duN};
+ const own_page=(label,f)=>next(()=>{seenHelp.includes(label)||seenHelp.push(label);f();if(mi==4)btn('Nézzük meg a magyarázatot',()=>show(5))});
+ const list=[
+ ['Hová nézzek?',()=>{draw(back);R('A délelőtti képre. Kövesd végig mindkét színt: honnan indul, és hová érkezik?')}],
+ ['Hadd próbáljam ki!',()=>{const P=w=>({L:deN,R:{...du,w,co2:1,eq:1,v:Math.max(1,Math.min(6,Math.round(w/8.8)))}});draw(P(14));R('Mozgasd a nyílást, és figyeld a lila pontokat és a sávot!');slide(14,w=>draw(P(w)))}],
+ ['Mutasd meg valami ismerősön!',()=>{draw('ablak');N('Tél van, és nyitva az ablak. Kimegy rajta a meleg, de bejön a friss levegő. Fázol, ezért majdnem egészen behajtod. A meleg így bent marad. És mi lesz a friss levegővel?');btn('Újra megnézem a levelet',()=>next(()=>{draw(back);Q('Mi itt a meleg, és mi a friss levegő?');T('<span class="small">Egy dolog más: az ablakot te hajtod be. A levél nyílása magától szűkül, amikor kevés a víz.</span>');if(mi==4)btn('Nézzük meg a magyarázatot',()=>show(5))}))}],
+ ['Gondoljuk végig együtt!',()=>{draw(back);R('Induljunk a végéről: lassabban készül a cukor. Miből is készül? Ott a felirat a levél belsejében.');let d;pick([['vízből és szén-dioxidból',1],['fényből és vízgőzből',0]],v=>{if(!v){R('Olvasd el a feliratot a levél belsejében!');return}if(d)return;d=1;R('És ebből a kettőből melyik érkezik a nyíláson át?');let e;pick([['a víz',0],['a szén-dioxid',1]],q=>{if(!q){R('A víz a gyökér felől érkezik. Nézd meg, mi halad befelé a nyíláson!');return}if(e)return;e=1;R('A nyílás most szűk. Mi történik azzal, ami ott jönne be? Innen már te jössz!')})})}]];
+ next(()=>{draw(back);T('<b>Válassz, melyik segítene!</b>');[...list].sort((a,b)=>seenHelp.includes(a[0])-seenHelp.includes(b[0])).forEach(([l,f])=>btn(l,()=>own_page(l,f)));if(mi==4)btn('Nézzük meg a magyarázatot',()=>show(5))})}
+$('#back').onclick=()=>{if(hist.length>1){hist.pop();render()}};
+$('#help').onclick=()=>{const t=hist[hist.length-1][2];if(!t){helps();return}feed.querySelector('.help')?.remove();add('box help',t)};
+show(+(location.hash.slice(1)||1)-1);
+</script></body></html>
