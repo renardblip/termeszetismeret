@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8">
+<title>Az első ipari forradalom</title>
+<meta name="claude:search" content="Interaktív történelemlecke az első ipari forradalomról 12 éveseknek. Tíz rövid egység: animált és húzható ábrák, narrált gőzgépvideó fejezetekben, minden egység után ellenőrző feladat, a végén záró próba. Sötét, lapos illusztrációk téglavörös és borostyán színekkel. Tananyag, kvíz, microlearning, idővonal.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@700&display=swap">
+<style>
+:root{--d:#17181e;--s:#3d4754;--s2:#6d7986;--c:#ece5d6;--b:#b2452f;--a:#ffab2e;--ink:#1c1f26;--ok:#2f6b52}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--d);color:var(--c);color-scheme:light;font:500 18px/1.5 Barlow,system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+h1,h2{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0;max-width:62ch}
+button{font:600 17px/1.25 Barlow,system-ui,sans-serif;color:inherit;background:none;border:0;border-radius:6px;min-height:48px;cursor:pointer;padding:10px 18px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{padding:10px 16px 4px;width:100%;max-width:1240px;margin:0 auto}
+header p{max-width:none;font-size:15px;color:#c3bdb0;display:flex;justify-content:space-between;gap:12px}
+nav{display:flex;gap:4px}
+nav button{flex:1;min-height:40px;padding:0;display:flex;align-items:center}
+nav button::before{content:"";height:7px;width:100%;background:var(--s);border-radius:4px}
+nav button.ok::before{background:var(--b)}nav button.again::before{background:repeating-linear-gradient(90deg,var(--b) 0 5px,var(--s) 5px 9px)}
+nav button[aria-current]::before{background:var(--a);height:11px}
+
+main{flex:1;display:flex;flex-direction:column}
+.pic{background:var(--d);display:grid;place-items:center;overflow:hidden}
+.pic img,.pic svg,.pic video{display:block;width:100%;max-width:960px;aspect-ratio:16/9;height:auto}
+.pic:has(video){background:#161922}.go.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}#tray:empty{display:none}
+.pic video{background:#14191f}
+.txt{flex:1;background:var(--c);color:var(--ink);padding:22px 18px 32px}
+.in{max-width:660px;margin:0 auto;display:grid;gap:16px;align-content:start;justify-items:stretch}
+.in h1{font-size:clamp(34px,8vw,50px)}.in h2{font-size:clamp(27px,6vw,36px)}
+.in b{font-weight:700;color:#94331f}
+.go{background:var(--b);color:#fff;justify-self:start;min-width:160px}
+.go:disabled{background:#cfc6b4;color:#665f52;cursor:default}
+.lnk{text-decoration:underline;text-underline-offset:3px;padding-inline:4px;justify-self:start;color:#3a424d}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg button{background:#d9d0bd;flex:1 1 auto}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.seg button.seen:not([aria-pressed=true]){background:#c6bca7}
+.say{min-height:6em}
+label.sl{display:grid;gap:4px;font-weight:600}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;margin:0;cursor:grab}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:#c6bca7}
+input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:#c6bca7}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;margin-top:-13px;border-radius:50%;background:var(--b);border:4px solid #fff}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--b);border:4px solid #fff}
+.sm{font-size:15px;color:#4d5158}
+
+.band{display:grid;gap:6px;font-weight:600}
+.band div{display:grid;grid-template-columns:repeat(4,1fr);height:34px;border-radius:5px;overflow:hidden;background:#cfc6b4}
+.band div i{grid-column:2/4;background:var(--b);color:#fff;font-style:normal;display:grid;place-items:center;font-size:15px}
+.band span{display:flex;justify-content:space-between;font-size:15px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:20px}
+.chip{display:inline-flex;align-items:center;gap:10px;background:#fffaf0;border:2px solid #a39a87;text-align:left;padding:8px 14px 8px 4px;user-select:none;-webkit-user-select:none;max-width:100%}
+.chip::before{content:"";flex:none;width:30px;height:32px;touch-action:none;background:radial-gradient(circle,#8b8372 2px,transparent 2.5px) 50% 50%/9px 9px}
+.chip u{flex:none;position:absolute;inset:0 auto 0 0;width:44px;touch-action:none}
+.chip{position:relative}
+.chip[aria-pressed=true]{border-color:var(--b);background:#fff;box-shadow:0 0 0 2px var(--b)}
+.chip.lock{background:var(--ok);border-color:var(--ok);color:#fff;padding-left:14px;cursor:default}
+.chip.lock::before,.chip.lock u{display:none}
+.chip.drag{position:fixed;z-index:9;pointer-events:none;box-shadow:0 8px 20px #0005;margin:0}
+.slots{display:grid;gap:8px}
+.slot{display:grid;gap:8px;align-items:center;border:2px dashed #a39a87;border-radius:8px;padding:8px 10px;min-height:66px;cursor:pointer}
+.slot.ord,.slot.mat{grid-template-columns:auto 1fr}
+.slot strong{font-weight:700}.slot.ord strong{width:26px;text-align:center}
+.slot.mat.yr strong{width:52px;font-size:21px}
+.slot.mat:not(.yr){grid-template-columns:1fr}
+.slot.sor{align-content:start;min-height:92px}
+.slot.over,.slot.can:hover{border-color:var(--b);background:#f6efe0}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.opt{display:grid;gap:8px}
+.opt button{background:#fffaf0;border:2px solid #a39a87;text-align:left}
+.opt button.no{opacity:.6;text-decoration:line-through}
+.opt button.yes{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.opt button:disabled{cursor:default}
+.fb{padding:12px 14px;border-radius:6px;background:#dcd2bd}
+.fb.good{background:var(--ok);color:#fff}
+.fb:empty{display:none}
+textarea{font:500 18px/1.5 Barlow,sans-serif;width:100%;min-height:150px;padding:12px;border:2px solid #a39a87;border-radius:6px;background:#fffaf0;color:var(--ink)}
+.tick{display:flex;gap:12px;align-items:flex-start;padding:8px 0;cursor:pointer}.tick input{width:26px;height:26px;flex:none;accent-color:var(--b);margin:1px 0}
+.res{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.res li{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #b9af9b;min-height:52px}
+@media(min-width:960px){
+ main.split{display:grid;grid-template-columns:1.25fr 1fr}
+ main.split .txt{padding:clamp(28px,4vw,60px) clamp(24px,3.5vw,56px)}
+ .txt{padding-top:44px}
+}
+
+svg text{font:600 25px Barlow,sans-serif;fill:#ece5d6}
+svg .t{transition:opacity .6s,transform .9s}
+.spin{transform-box:fill-box;transform-origin:center;animation:sp 5s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.puff{animation:pf 3s ease-in-out infinite alternate}@keyframes pf{to{transform:translate(10px,-6px)}}
+.stop .spin,.stop .puff{animation-play-state:paused}
+</style></head><body>
+<header><nav id="nav" aria-label="Egységek"></nav><p><span id="un"></span><span id="uc"></span></p></header>
+<main id="m"></main>
+<script>
+{
+const C={d:'#16181e',k:'#272d36',s:'#3d4754',s2:'#6d7986',c:'#ece5d6',b:'#b2452f',b2:'#8a3324',a:'#ffab2e'};
+const $=i=>document.getElementById(i),m=$('m');
+const svg=(b,l,c='')=>`<svg viewBox="0 0 640 360" role="img" aria-label="${l}" class="${c}">${b}</svg>`;
+const R=(x,y,w,h,f,r=0,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" rx="${r}" ${e}/>`;
+const P=(d,f,e='')=>`<path d="${d}" fill="${f}" ${e}/>`;
+const L=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const O=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`;
+const gif=(n,l)=>`<picture><source srcset="${n}.png" media="(prefers-reduced-motion:reduce)"><img src="${n}.gif" alt="${l}"></picture>`;
+const floor=y=>R(30,y,580,6,C.s);
+const man=(x,y,a=C.b,b=C.c,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})">${P('M-13 0 L-8 -36 H8 L15 0 H6 L1 -24 L-4 0Z',C.s2)}${P('M-10 -32 Q-12 -62 0 -64 Q12 -62 10 -32Z',a)}${R(-6,-54,12,24,b,2)}${O(0,-73,9,'#d9a98a')}${P('M-12 -76 Q0 -92 12 -76Z',C.b2)}</g>`;
+const wheel=(x,y,r,c=C.c,n=6,w=7)=>`<g class="spin">${`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${c}" stroke-width="${w}"/>`}${[...Array(n)].map((_,i)=>{const a=i*2*Math.PI/n;return L(`M${x} ${y}L${x+r*Math.cos(a)} ${y+r*Math.sin(a)}`,c,w*.6)}).join('')}${O(x,y,w*1.1,C.b)}</g>`;
+const bolt=(x,y,f)=>R(x,y,92,20,f,4)+O(x+10,y+10,10,C.k)+O(x+10,y+10,5,f);
+const sheep=(x,y)=>`<g transform="translate(${x} ${y})">${L('M-9 8V20M8 8V20',C.s2,4)}${O(-9,0,11,C.c)}${O(3,-4,12,C.c)}${O(11,2,10,C.c)}${P('M17 -9 Q31 -8 29 4 Q24 11 17 5Z',C.s)}</g>`;
+const smoke=(x,y,k=1)=>`<g class="puff">${O(x,y,11*k,C.c,'opacity=".9"')}${O(x+16*k,y-12*k,15*k,C.c,'opacity=".75"')}${O(x+40*k,y-20*k,18*k,C.c,'opacity=".5"')}</g>`;
+const loco=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})">${smoke(178,-150)}${R(168,-130,20,54,C.s)}${R(162,-136,32,9,C.b)}${R(20,-92,170,52,C.b,18)}${R(56,-92,8,52,C.b2)}${R(130,-92,8,52,C.b2)}${R(80,-122,12,34,C.s2)}${R(10,-44,190,12,C.s)}${wheel(58,-26,25)}${wheel(146,-26,25)}${L('M58 -14H146',C.s2,7)}${L('M86 -120L58 -30M86 -120L146 -30',C.s2,5)}</g>`;
+const wagon=(x,y)=>P(`M${x} ${y-62}H${x+92}L${x+84} ${y-22}H${x+8}Z`,C.s)+P(`M${x+10} ${y-62}L${x+28} ${y-82}L${x+46} ${y-72}L${x+66} ${y-86}L${x+84} ${y-62}Z`,C.k)+P(`M${x+46} ${y-62}L${x+56} ${y-74}L${x+70} ${y-62}Z`,C.b)+wheel(x+22,y-12,12,C.s2,4,5)+wheel(x+70,y-12,12,C.s2,4,5);
+
+const rokka=()=>svg(floor(310)+wheel(260,215,78,C.c,8,8)+L('M260 215L215 310M260 215L320 310M180 262L390 236',C.b,11)+L('M390 236V310',C.b,10)+L('M262 137L398 196M262 293L398 212',C.s2,2.5)+R(384,192,52,20,C.a,8)+L('M434 202L490 190',C.a,3)+man(520,310,C.b,C.c,1.75)+L('M506 212L484 192',C.b,12)+`<text x="410" y="176" text-anchor="middle">1 szál fonal</text>`,'Rokka, amely egyszerre egy szál fonalat készít');
+const jenny=()=>svg(floor(310)+L('M210 310V150H560V310M210 250H560',C.b,13)+[...Array(8)].map((_,i)=>{const x=238+i*42;return L(`M${x} 160L${x} 238`,C.a,3)+R(x-9,236,18,38,C.c,5)+R(x-6,140,12,20,C.s2,2)}).join('')+wheel(130,210,68,C.c,8,8)+L('M130 210V310M130 142L214 180M130 278L214 262',C.s2,4)+`<text x="385" y="122" text-anchor="middle">egyszerre 8 szál fonal</text>`,'Fonógép, amely egyszerre sok szál fonalat készít');
+
+const textil=n=>{const need=[4,6,8,10,12][n],made=[4,5,5,5,5][n],cols=[C.c,C.b,C.s2,C.a];
+ const st=(x,k,g)=>[...Array(k)].map((_,i)=>bolt(x+(i%2)*6,284-i*19,g&&i>=made?C.a:cols[i%3])).join('');
+ return svg(floor(306)+st(150,need,1)+st(400,made)+(need>made?L(`M262 ${300-need*19+12}H286V${306-made*19-8}H262`,C.a,4)+`<text x="298" y="${303-(need+made)*9.5}" style="fill:${C.a}">ennyi hiányzik</text>`:'')+`<text x="200" y="336" text-anchor="middle">ennyi kellene</text><text x="450" y="336" text-anchor="middle">ennyi készül kézzel</text>`,`Kellene ${need} vég vászon, kézzel elkészül ${made}`)};
+
+const mezo=s=>{const on=(k,b)=>`<g class="t" style="opacity:${k?1:0}">${b}</g>`;let strips='';
+ for(let i=0;i<7;i++)strips+=P(`M${40+i*56} 306L${74+i*48} 150H${74+(i+1)*48}L${40+(i+1)*56} 306Z`,[C.b2,C.s,'#a9772a'][i%3]);
+ const town=R(486,206,46,100,C.b)+P('M486 206L509 184L532 206Z',C.b2)+R(540,170,60,136,C.s)+R(582,110,14,66,C.b)+[0,1,2].map(i=>R(550,188+i*34,12,16,C.a)+R(572,188+i*34,12,16,C.a)).join('')+R(498,226,10,14,C.a)+R(514,226,10,14,C.a)+R(500,276,16,30,C.k);
+ const men=[[110,286],[205,246],[290,288],[365,240]].map(([x,y],i)=>`<g class="t" style="transform:translateX(${s>2?[330,262,190,130][i]:0}px) translateY(${s>2?306-y:0}px)">${man(x,y,i%2?C.b:C.c,i%2?C.c:C.b,.95)}</g>`).join('');
+ return svg(floor(306)+strips+on(s>0,P('M40 306L74 150H410L432 306Z','#56613f'))+on(s>1,[[130,190],[215,180],[300,196],[370,182],[105,250],[190,256],[280,262],[365,250]].map(a=>sheep(...a)).join(''))+town+on(s>2,smoke(590,96,.7))+on(s>0,L('M40 300L74 146H410L432 300',C.c,5)+[0,1,2,3,4,5,6].map(i=>L(`M${74+i*56} 134V162`,C.c,6)+(s<3&&i<7?L(`M${42+i*65} 284V316`,C.c,7):L(`M${42+i*65} 284V316`,C.c,7))).join(''))+men+`<text x="240" y="338" text-anchor="middle">falu</text><text x="545" y="338" text-anchor="middle">város</text>`,['Parasztok művelik a keskeny földeket','A földet bekerítik','A bekerített földön birkák legelnek','A parasztok a városba mennek'][s])};
+
+const gyar=n=>svg(floor(306)+R(450,110,34,196,C.b)+R(444,102,46,12,C.b2)+(n==3?smoke(466,84,1.1):'')+P('M130 306V190L190 150V190L250 150V190L310 150V190L370 150V190L430 150V306Z',C.s)+[0,1,2,3,4].map(i=>R(146+i*58,206,34,28,n>i/1.7&&n?(n==3?C.a:'#7a5a2a'):C.k,2)).join('')+R(360,256,40,50,C.k)+(n==3?R(160,262,120,30,C.c,4)+[0,1,2,3].map(i=>L(`M${180+i*26} 262V292`,C.b,5)).join(''):'')+wheel(550,246,54,n==3?C.c:C.s2,8,8)+L('M484 246H520',C.s2,8)+`<text x="280" y="338" text-anchor="middle">${n==3?'Működik a gyár.':'A gyár áll.'}</text>`,n==3?'Működő gyár':'Álló gyár',n==3?'':'stop');
+
+const hajo=()=>svg(smoke(330,62,1.3)+R(310,84,26,130,C.b)+R(304,78,38,12,C.b2)+L('M170 214V90M470 214V100',C.s2,7)+P('M178 98Q232 130 180 176Z',C.c)+P('M478 108Q530 136 480 180Z',C.c)+R(230,186,210,34,C.c)+[0,1,2,3,4].map(i=>R(246+i*38,196,16,14,C.k)).join('')+P('M80 214H580L540 284H130Z',C.b)+R(92,226,470,8,C.b2)+wheel(325,246,48,C.c,10,8)+P('M30 268Q60 254 90 268T150 268T210 268T270 268T330 268T390 268T450 268T510 268T570 268T610 268V326H30Z','#4a6580'),'Gőzhajó lapátkerékkel');
+const mozdony=()=>svg(floor(300)+loco(170,300,1.45),'Gőzmozdony');
+const vasut=()=>svg(loco(376,232,1)+wagon(262,232)+wagon(154,232)+wagon(46,232)+L('M352 200H384',C.s2,5)+R(20,232,600,9,C.s2)+P('M20 241H620V330H560Q560 268 515 268T470 330H365Q365 268 320 268T275 330H170Q170 268 125 268T80 330H20Z',C.b2),'Mozdony kocsikat húz egy viadukton');
+const futogep=()=>svg(floor(306)+wheel(220,246,58,C.c,8,9)+wheel(430,246,58,C.c,8,9)+L('M220 246L250 176H400L430 246M250 176L232 140',C.b,13)+L('M214 140H252',C.s2,9)+R(296,156,70,15,C.a,8)+P('M310 156Q298 84 326 78Q352 82 344 156Z',C.s)+L('M328 98L240 138',C.s,13)+O(328,58,18,'#d9a98a')+R(308,38,40,9,C.k)+R(314,14,28,28,C.k)+L('M322 156L350 224L320 298',C.s2,15)+L('M334 156L384 214L408 292',C.s2,15)+L('M320 300H302M408 296L394 304',C.b2,11),'Férfi kétkerekű futógépen, lábával löki magát');
+const gozgep=()=>`<img src="gozgep.jpg" alt="Watt gőzgépe metszetben">`;
+
+const varos=k=>{const g=(i,b)=>`<g class="t" style="opacity:${k==null||k==i?1:.18}">${b}</g>`;
+ const h=(x,y)=>R(x,y,34,40,C.b)+P(`M${x-3} ${y}L${x+17} ${y-18}L${x+37} ${y}Z`,C.b2)+R(x+6,y+8,8,10,C.a)+R(x+20,y+18,9,22,C.k);
+ return svg(floor(306)+g(0,smoke(78,66,.9)+smoke(128,90,.7)+R(60,84,20,222,C.b)+R(112,106,18,200,C.b)+P('M44 306V204L84 176V204L124 176V204L164 176V204L204 176V306Z',C.s)+[0,1,2,3].map(i=>R(58+i*37,222,24,20,C.a,2)).join('')+R(110,262,30,44,C.k)+R(154,272,36,34,C.b2))
+ +g(1,[0,1,2,3,4].map(i=>h(226+i*36,226)).join('')+[0,1,2,3,4].map(i=>h(222+i*37,266)).join('')+man(262,312,C.b,C.c,.55)+man(296,312,C.c,C.b,.4)+man(345,312,C.s2,C.c,.55)+man(366,312,C.b,C.c,.38))
+ +g(2,R(424,136,70,170,C.c)+R(500,96,54,210,C.s2)+R(560,160,46,146,C.b)+[0,1,2].map(i=>[0,1,2].map(j=>R(434+i*19,150+j*32,11,18,C.s)).join('')).join('')+[0,1,2,3].map(j=>R(510,112+j*36,12,18,C.a)+R(532,112+j*36,12,18,C.a)).join('')+R(430,256,58,50,C.k)+[0,1,2,3].map(i=>P(`M${424+i*17.5} 250H${441.5+i*17.5}L${440+i*18} 268H${421+i*18}Z`,i%2?C.b:C.a)).join('')+R(516,266,22,40,C.k)+R(570,176,24,20,C.a)+R(570,264,26,42,C.k))
+ +`<text x="124" y="336" text-anchor="middle">gyárnegyed</text><text x="312" y="336" text-anchor="middle">munkásnegyed</text><text x="515" y="336" text-anchor="middle">üzleti negyed</text>`,'Gyárnegyed, munkásnegyed és üzleti negyed')};
+
+const merleg=w=>svg(floor(306)+R(312,110,16,196,C.s)+P('M270 306L320 250L370 306Z',C.s)+`<g style="transform:rotate(${w?9:-9}deg);transform-origin:320px 112px;transition:transform .8s">${R(120,105,400,14,C.b,7)}${O(320,112,14,C.c)}</g><g class="t" style="transform:translateY(${w?-30:30}px);opacity:${w?.35:1}">${L('M130 112L90 200M130 112L170 200',C.s2,4)}${P('M70 200H190Q180 232 130 232T70 200Z',C.s2)}${P('M92 200V166L112 152V166L132 152V166L152 152V200Z',C.c)}${R(158,140,12,60,C.b)}</g><g class="t" style="transform:translateY(${w?30:-30}px);opacity:${w?1:.35}">${L('M510 112L470 200M510 112L550 200',C.s2,4)}${P('M450 200H570Q560 232 510 232T450 200Z',C.s2)}${man(492,201,C.s,C.c,.6)}${man(526,201,C.b2,C.c,.42)}${O(500,132,13,C.s)}${O(520,126,16,C.s)}</g>`,w?'A hátrányok felé billenő mérleg':'Az előnyök felé billenő mérleg');
+
+/* ---------- lecke ---------- */
+const seg=(labels,cur,seen=[])=>`<div class="row seg">${labels.map((l,i)=>`<button data-i="${i}" aria-pressed="${i===cur}" class="${seen.includes(i)?'seen':''}">${l}</button>`).join('')}</div>`;
+/* képes léptető: gombra vált a kép és a szöveg */
+const stepper=(labels,pic,say,start=0)=>({pic:()=>pic(start),body:`<div id="sg"></div><div class="say" id="sy" aria-live="polite"></div>`,init(setPic){const seen=[];const go=i=>{if(i!=null)seen.push(i);setPic(pic(i));$('sg').innerHTML=seg(labels,i,seen);$('sy').innerHTML=`<p>${i==null?'Koppints egy városrészre!':say[i]}</p>`;$('sg').querySelectorAll('button').forEach(b=>b.onclick=()=>{go(+b.dataset.i);$('sg').querySelectorAll('button')[b.dataset.i].focus({preventScroll:true})})};go(start)}});
+const slider=(label,max,pic,say)=>({pic:()=>pic(0),body:`<label class="sl" for="rg">${label}<input type="range" id="rg" min="0" max="${max}" step="1" value="0"></label><div class="say" id="sy" aria-live="polite"></div>`,init(setPic){const go=()=>{const v=+$('rg').value;setPic(pic(v));$('sy').innerHTML=`<p>${say[v]}</p>`};$('rg').oninput=go;go()}});
+
+const U=[
+{n:'Mi volt ez?',h:'Kézi munkából gépi munka',
+ learn:Object.assign(stepper(['Kézzel','Géppel'],i=>i?jenny():rokka(),['Sokáig kézzel készült szinte minden. A rokkán egy ember <b>egyszerre egy szál</b> fonalat font.','A géppel egy ember <b>egyszerre sok szálat</b> font. Az <b>ipari forradalom</b> az a folyamat, amelyben a kézi munkát fokozatosan felváltotta a gépesített, gyári termelés.']),{after:`<div class="band"><p>Hol? <b>Angliában.</b> Mikor? A <b>XVIII. század második felétől a XIX. század közepéig.</b></p><div><i>ipari forradalom</i></div><span><em style="font-style:normal">1700</em><em style="font-style:normal">1750</em><em style="font-style:normal">1800</em><em style="font-style:normal">1850</em><em style="font-style:normal">1900</em></span></div>`}),
+ tasks:[{k:'sort',q:'Melyik időszakhoz tartozik? Tedd a helyére!',slots:['Az ipari forradalom ideje','Más időszak'],items:[['1760-as évek',0],['1820-as évek',0],['1600-as évek',1],['1910-es évek',1]],hint:'A XVIII. század második fele 1750 körül kezdődik.',why:'XVIII. század = 1700-as évek, XIX. század = 1800-as évek. Az ipari forradalom nagyjából 1750 és 1850 közé esik.'},
+ {k:'one',q:'Miben állt a változás lényege?',o:[['Az emberek abbahagyták a munkát, mert a gépek mindent elvégeztek helyettük.','Dolgozni továbbra is kellett, sőt sokat. Azt nézd, hogyan készült az áru!'],['A kézi termelést lépésről lépésre felváltotta a gépi, gyári termelés.'],['Egyetlen találmány egyik napról a másikra átalakította egész Angliát.','Nem egy nap alatt történt: körülbelül száz évig tartott.']],why:'Fokozatos változás volt: nem az számított, hogy lett egy gép, hanem hogy gyárakban, gépekkel kezdtek termelni.'}]},
+{n:'Textiléhség',h:'Miért kellett ennyi textil?',
+ learn:Object.assign(slider('Húzd jobbra: egyre többen kérnek textilt.',4,textil,['Kevés ember, kevés ruha. A <b>kézi</b> fonás és szövés még elég.','Nő a <b>népesség</b>: több embernek kell ruha.','Fellendül a <b>tengeren túli kereskedelem</b>: a hajókhoz vitorla kell, és messze földön is vesznek textilt.','A katonáknak <b>egyenruha</b> kell.','Terjed a <b>divat</b> is. A kézi munka már nem bírja: ez a <b>textiléhség</b>. Aki gyorsabban tud textilt készíteni, sokat kereshet, ezért <b>megéri gépet fejleszteni</b>.']),{after:'<p class="sm">Az ábra csak szemléltet, nem pontos mennyiségeket mutat.</p>'}),
+ tasks:[{k:'one',q:'Miért érte meg fonógépet fejleszteni?',o:[['Mert a kézzel készült textil csúnya volt, és senki sem akarta megvenni.','A textil nagyon is kellett. Nem a szépségével volt a gond.'],['Mert kevés lett a vevő, és a géppel akarták visszacsábítani őket.','Éppen fordítva: a vevőkből lett egyre több.'],['Mert több textilt akartak venni, mint amennyi kézzel elkészült.']],why:'Nagy kereslet + lassú kézi munka = hiány. A hiány miatt érte meg gyorsabb módszert keresni.'},
+ {k:'sort',q:'Mi növelte a textil iránti igényt?',slots:['Növelte','Nem ez növelte'],items:[['több ember',0],['vitorlák a hajókra',0],['egyenruhák',0],['a kézi szövés lassúsága',1],['divat',0]],hint:'Ami lassítja a készítést, attól még nem akar több ember ruhát.',why:'A lassú kézi szövés nem az igényt növelte, hanem azt okozta, hogy az igényt nem tudták kielégíteni.'}]},
+{n:'Bekerítések',h:'A földről a városba',
+ learn:slider('Húzd jobbra: mi történik a faluval?',3,mezo,['A parasztok kis földeket művelnek. Ebből élnek.','A textilhez <b>gyapjú</b> kell, és a gyapjú egyre értékesebb. A <b>földbirtokosok</b> sok parasztot kiszorítanak, és <b>bekerítik</b> a földek egy részét.','A bekerített földből <b>birkalegelő</b> lesz. Ezt a folyamatot nevezzük <b>bekerítésnek</b>.','A föld nélkül maradt parasztok közül sokan a <b>városba</b> költöznek. Ott fizetésért dolgoznak: <b>bérmunkások</b> lesznek.']),
+ tasks:[{k:'ord',q:'Rakd sorrendbe: mi miből következett?',items:['Egyre több gyapjú kell.','A földbirtokosok bekerítik a földet.','Sok paraszt föld nélkül marad.','A városba költöznek.','Bérmunkások lesznek.'],hint:'Kezdd azzal, ami miatt a földbirtokosnak megérte birkát tartani.',why:'Mindegyik lépés előidézi a következőt. Így lett a falusi parasztból városi bérmunkás.'}]},
+{n:'Három feltétel',h:'Mi kell egy gyárhoz?',
+ learn:{pic:()=>gyar(0),body:'<p>Kapcsold be, ami kell a gyárhoz!</p><div id="sg"></div><div class="say" id="sy" aria-live="polite"></div>',init(setPic){const on=[0,0,0],N=['Kereslet','Tőke','Munkaerő'],A=['<b>Kereslet</b>: van, aki megveszi az árut.','<b>Tőke</b>: van pénz gépre és gyárra. A meggazdagodott földbirtokosok és kereskedők egy része ide fektette a vagyonát, így lettek <b>vállalkozók</b>.','<b>Munkaerő</b>: van, aki a gyárban dolgozik. Sokan közülük a földjüket vesztett parasztok.'],X=['Nincs, aki megvegye az árut.','Nincs miből gépet venni.','Nincs, aki a gépeknél dolgozzon.'];
+  const go=f=>{const n=on.filter(Boolean).length;setPic(gyar(n));$('sg').innerHTML=`<div class="row seg">${N.map((l,i)=>`<button aria-pressed="${!!on[i]}">${l}</button>`).join('')}</div>`;$('sy').innerHTML=(n?A.filter((_,i)=>on[i]).map(t=>`<p>${t}</p>`).join(''):'')+`<p style="margin-top:10px;font-weight:700">${n==3?'Mindhárom megvan: elindul a gyár!':X.filter((_,i)=>!on[i])[0]}</p>`;$('sg').querySelectorAll('button').forEach((b,i)=>{b.onclick=()=>{on[i]^=1;go(i)};if(f===i)b.focus({preventScroll:true})})};go()}},
+ tasks:[{k:'sort',q:'Melyik feltételre példa?',slots:['Kereslet','Tőke','Munkaerő'],items:[['Egy kereskedő húsz szövőgépet vásárol.',1],['Egy föld nélkül maradt család munkát keres a városban.',2],['A hajósok új vitorlákat rendelnek.',0],['Egy földbirtokos a vagyonából gyárat épít.',1],['Egyre többen vennének olcsó ruhát.',0]],hint:'Kérdezd meg: ki vesz? ki fizeti a gépet? ki dolgozik?',why:'Kereslet = vevő. Tőke = pénz gépre és gyárra. Munkaerő = dolgozó ember.'},
+ {k:'one',q:'Van vevő és van pénz, de mindenki a saját földjén dolgozik. Mi történik?',o:[['Nem indul el a gyár, mert nincs, aki a gépeknél dolgozzon.'],['Elindul a gyár, mert a pénz minden hiányzó dolgot pótol.','A pénzen gép vehető. De ki áll a géphez?'],['Nem indul el a gyár, mert nem lesz, aki megvegye az árut.','Vevő van: ez a feladatban is szerepel. Mi hiányzik még?']],why:'Mindhárom feltétel egyszerre kellett. Ezért nem csak a feltalálókon múlt az ipari forradalom.'}]},
+{n:'A gőzgép',h:'Így lesz a tűzből mozgás',
+ learn:{pic:()=>`<video id="vd" controls playsinline preload="metadata" poster="gozgep.jpg" src="goz0.mp4"></video>`,body:`<p>Az első textilipari gépeket még <b>emberi erő</b> vagy <b>víz</b> hajtotta. <b>1769</b>-ben <b>James Watt</b> továbbfejlesztette a gőzgépet, és ez még jobban felgyorsította a gépesítést.</p><p id="vt" style="font-weight:700" aria-live="polite"></p><div class="row"><button class="go" id="vn">Lejátszom</button><button class="lnk" id="vb">Előző rész</button></div>`,init(){const T=['Hogyan működik a gőzgép?','A tűz felforralja a vizet.','A gőznek több hely kell, ezért nyomja a falat.','A gőz lenyomja a dugattyút.','A szelepek váltanak: most alulról jön a gőz.','A használt gőz lehűl, és újra víz lesz.','A himba úgy mozog, mint egy mérleghinta.','A rúd megforgatja a lendkereket.','Így lesz a tűzből mozgás!'];let i=0,st=0;const v=$('vd'),play=()=>{const p=v.play();if(p)p.catch(()=>{})};
+  const ui=()=>{$('vt').textContent=`${i+1}/9: ${T[i]}`;$('vn').textContent=!st?'Lejátszom':i<8?'Következő rész':'Elölről';$('vb').style.visibility=i?'':'hidden';$('nx').className=i<8?'go alt':'go';$('vn').className=i<8?'go':'go alt'};
+  const go=n=>{i=n;st=1;v.removeAttribute('poster');v.src=`goz${i}.mp4`;ui();play()};
+  $('vn').onclick=()=>!st?(st=1,ui(),play()):go(i<8?i+1:0);$('vb').onclick=()=>go(i-1);v.onplay=()=>{st=1;ui()};ui()}},
+ tasks:[{k:'ord',q:'Hogyan jut el a mozgás a kerékig? Rakd sorrendbe!',items:['tűz','gőz','dugattyú','himba','kerék'],hint:'Mi melegíti fel a vizet? Azzal indul minden.',why:'A tűz gőzt termel, a gőz mozgatja a dugattyút, a dugattyú a himbát, a himba pedig a rúd segítségével megforgatja a kereket.'},
+ {k:'one',q:'Miért mozdul el a dugattyú?',o:[['Mert a víz súlya lehúzza a dugattyút a henger aljára.','A víz a kazánban marad, a hengerbe gőz érkezik.'],['Mert a gőznek több hely kell, mint a víznek, ezért tolja a dugattyút.'],['Mert a tűz közvetlenül a dugattyút melegíti, és az felemelkedik.','A tűz a vizet melegíti a kazánban.']],why:'Egy pohár vízből több mint ezer pohár gőz lesz. Ez a táguló gőz tolja a dugattyút.'},
+ {k:'one',q:'Mi hajtotta az első textilipari gépeket?',o:[['Gőzgép, mert gőz nélkül egyetlen gép sem működött.','Gép gőz nélkül is volt. Gondolj a fonógépre!'],['Villanymotor, amelyet később gőzgépre cseréltek le.','Villanymotor ekkor még nem volt.'],['Emberi erő vagy víz, a gőzgép csak később terjedt el.']],why:'A gépesítés már a gőz előtt elindult. A gőzgép tovább gyorsította.'}]},
+{n:'Szén és vas',h:'A gép szenet és vasat kér',
+ learn:stepper(['Az egész lánc','Bánya','Kohó','Vasút'],i=>[()=>gif('lanc','Gőzgép, mellette bánya, mellette kohó, köztük nyilak'),()=>gif('banya','Két bányász: az egyik csákánnyal fejt, a másik csillét tol'),()=>gif('koho','Két munkás olvadt fémet önt'),vasut][i](),['Egyik iparág húzta magával a másikat: a <b>gőzgéphez</b> szén kell a <b>bányából</b>, a gépekhez pedig vas a <b>kohóból</b>.','A gőzgép sok <b>kőszenet</b> éget el, ezért fellendült a <b>szénbányászat</b>. A gőzgép vissza is segített: <b>kiszivattyúzta a vizet</b> a bányából, így mélyebben is lehetett bányászni.','Gépekhez, mozdonyokhoz és sínekhez sok <b>vas</b> kellett. Fejlődött a <b>vasércbányászat</b>, a <b>vaskohászat</b> (a vasérc megolvasztása) és a <b>gépgyártás</b>.','A <b>vasút</b> gyorsabban vitte a szenet, a vasércet és a kész árut. A szénbányászat, a vaskohászat és a gépgyártás együtt: <b>nehézipar</b>.']),
+ tasks:[{k:'mat',q:'Mi lett a következménye? Párosítsd!',slots:['A gőzgép rengeteg szenet éget el,','A gőzgép kiszivattyúzza a vizet a bányából,','Gépek, mozdonyok és sínek készülnek,','Megépül a vasút,'],items:[['ezért fellendül a szénbányászat.',0],['ezért mélyebben is lehet bányászni.',1],['ezért sok vas kell, és fejlődik a kohászat.',2],['ezért gyorsabban célba ér a szén és az áru.',3]],hint:'Melyik dologhoz kell tüzelő, és melyikhez fém?',why:'Körbeér: a gőzgép szenet kér a bányától, és közben segíti is a bányát. Ezért gyorsult egyre jobban a fejlődés.'}]},
+{n:'Találmányok',h:'Hat évszám, hat újítás',
+ learn:stepper(['1764','1769','1807','1814','1817','1825'],i=>[jenny,gozgep,hajo,mozdony,futogep,vasut][i](),['<b>Fonógép (fonó Jenny)</b>, James Hargreaves. Egyszerre több fonalat lehetett vele készíteni.','<b>Továbbfejlesztett gőzgép</b>, James Watt. A gőz ereje gépeket hajtott.','<b>Gőzhajó</b>, Robert Fulton. Ez volt az első igazán sikeres kereskedelmi gőzhajó. Könnyebb lett vízen utazni és árut szállítani.','<b>Gőzmozdony</b>, George Stephenson első mozdonya.','<b>Futógép, a kerékpár őse</b>, Karl Drais. Két kereke volt, pedálja nem: lábbal lökték előre.','<b>Stockton–Darlington vasútvonal</b>, Stephenson mozdonyával. A vasút gyorsabban vitt embert és árut.']),
+ tasks:[{k:'ord',q:'Rakd időrendbe!',items:['fonó Jenny','Watt gőzgépe','Fulton gőzhajója','Stephenson első mozdonya','futógép','Stockton–Darlington vasútvonal'],hint:'Előbb a textil gépesedett, aztán jött a gőz, utána a közlekedés. Vasútvonalhoz előbb mozdony kell.',why:'Textil → gőz → közlekedés. A hajón és a mozdonyon is gőzgép dolgozik, ezért jöttek Watt gépe után.'},
+ {k:'mat',yr:1,q:'Melyik évhez melyik tartozik?',slots:['1764','1769','1807','1814','1817','1825'],items:[['fonó Jenny',0],['Watt gőzgépe',1],['Fulton gőzhajója',2],['Stephenson első mozdonya',3],['futógép',4],['Stockton–Darlington vasútvonal',5]],hint:'Két dátum esik az 1700-as évekre: a fonógépé és a gőzgépé.',why:'A két gép az 1760-as évekből való, a négy közlekedési újítás pedig 1807 és 1825 közé esik.'}]},
+{n:'Gyár és város',h:'Megváltozik a város',
+ learn:stepper(['Gyárnegyed','Munkásnegyed','Üzleti negyed'],varos,['A kézi munkára épülő műhelyeket, a <b>manufaktúrákat</b> felváltották a gépesített <b>gyárak</b>. Megindult a <b>tömegtermelés</b>: gyorsabban, olcsóbban, nagyobb mennyiségben készült az áru. A gyárak a <b>gyártulajdonosoké</b> voltak.','Sokan költöztek a városba: ez a <b>városiasodás</b>. Kialakult a <b>gyári munkások</b> rétege. Alacsony fizetésért, hosszú munkaidőben, rossz körülmények között dolgoztak. <b>Tízévesnél fiatalabb gyerekek</b> is jártak gyárba.','A rengeteg árut el is kellett adni. A városban külön <b>üzleti negyedek</b> alakultak ki a kereskedelemnek.'],null),
+ tasks:[{k:'mat',q:'Melyik szó illik a leíráshoz?',slots:['Kézi munkára épülő műhely','Sok áru gyorsan és olcsón','Nő a városok lakossága','Fizetésért dolgozó ember'],items:[['manufaktúra',0],['tömegtermelés',1],['városiasodás',2],['bérmunkás',3]],hint:'A „tömeg” itt nagy mennyiséget jelent.',why:'Ez a négy szó a dolgozatban is előkerülhet. A manufaktúrában kézzel, a gyárban géppel dolgoztak.'},
+ {k:'sort',q:'Ki mondhatta?',slots:['Gyártulajdonos','Gyári munkás'],items:[['„Új szövőgépeket vettem, már kétszer annyi árut adok el.”',0],['„Kilencéves a lányom, ő is a gépeknél dolgozik.”',1],['„Sötétben megyek munkába, sötétben jövök haza.”',1],['„A bevételből még egy üzemet nyitok.”',0]],hint:'Kié a gép, és ki dolgozik rajta?',why:'Ugyanaz a gyár két nagyon különböző életet jelentett. A mondatok kitaláltak, de a helyzetek valósak.'}]},
+{n:'Mérleg',h:'Mi lett jobb, mi lett rosszabb?',
+ learn:stepper(['Jobb lett','Rosszabb lett'],merleg,['<b>Gyorsabb és olcsóbb</b> lett a termelés. Fejlődött a <b>közlekedés és a kereskedelem</b>. Új <b>munkahelyek és iparágak</b> jöttek létre, és felgyorsult a <b>technikai fejlődés</b>.','A gyárosok <b>kizsákmányolták</b> a munkásokat, és a gyerekeket is dolgoztatták. A munkásnegyedek <b>zsúfoltak és egészségtelenek</b> voltak. <b>Szennyezett</b> lett a levegő és a víz. Nagy lett a <b>vagyoni különbség</b> gyáros és munkás között.']),
+ tasks:[{k:'sort',q:'Előny vagy hátrány? Válogasd szét!',slots:['Előny','Hátrány'],items:[['olcsóbb áruk',0],['gyermekmunka',1],['gyorsabb közlekedés',0],['szennyezett levegő és víz',1],['új iparágak',0],['zsúfolt munkásnegyedek',1],['nagy vagyoni különbségek',1]],hint:'Képzeld magad egy munkáscsalád helyébe.',why:'Ugyanaz a változás hozta mindkettőt: a gőzgép gyorsította a termelést, a füstje pedig szennyezte a levegőt.'},
+ {k:'one',q:'Miért dolgoztatták a munkásokat ilyen rossz körülmények között?',o:[['Mert sokan kerestek munkát, és a tulajdonos így kevesebbet költött rájuk.'],['Mert a gépek csak sötét és zsúfolt helyiségekben működtek jól.','A gépnek mindegy volt. Gondolj a pénzre és a munkát keresőkre!'],['Mert a munkások maguk kérték a hosszabb munkaidőt a gyárban.','Nem volt igazi választásuk: a földjüket sokan elvesztették.']],why:'Emlékszel a bekerítésekre? A föld nélkül maradt embereknek kellett a munka, ezért rossz feltételekkel is elvállalták.'}]},
+{n:'Záró próba',h:'Rakd össze az egészet!',
+ learn:{pic:()=>gif('lanc','Gőzgép, bánya és kohó egymás után'),body:'<p>Öt feladat jön az egész leckéből. Segítség nélkül próbáld!</p>'},
+ tasks:[{k:'ord',q:'Építsd fel az ipari forradalom láncát!',items:['Több textil kell.','Gyapjú kell, ezért bekerítik a földeket.','Sok paraszt elveszíti a megélhetését.','A városokban lesz gyári munkaerő.','Gépekkel és gőzgéppel gyárak indulnak.','Több szén és vas kell.','Fejlődik a bányászat, a nehézipar és a közlekedés.'],hint:'A textillel kezdődik, a közlekedéssel ér véget.',why:'Ez a lecke legfontosabb összefüggése. Ha ezt el tudod mondani, érted az ipari forradalmat.'},
+ {k:'mat',q:'Ki mit alkotott?',slots:['James Hargreaves','James Watt','Robert Fulton','George Stephenson','Karl Drais'],items:[['fonógép',0],['továbbfejlesztett gőzgép',1],['gőzhajó',2],['gőzmozdony',3],['futógép',4]],hint:'Nézd vissza a Találmányok egységet, ha elakadtál.',why:'Hargreaves fon, Watt gőzt fejleszt, Fulton hajózik, Stephenson sínen jár, Drais két keréken fut.'},
+ {k:'mat',yr:1,q:'Melyik évhez melyik tartozik?',slots:['1764','1769','1807','1825'],items:[['fonó Jenny',0],['Watt gőzgépe',1],['gőzhajó',2],['Stockton–Darlington vasútvonal',3]],hint:'Textil, gőz, hajó, vasút.',why:'1764 textil, 1769 gőz, 1807 víz, 1825 sín.'},
+ {k:'one',q:'„Feltaláltak néhány gépet, ennyi az egész.” Miért kevés ez magyarázatnak?',o:[['Mert a gépeket valójában nem Angliában, hanem máshol használták.','A gépek Angliában terjedtek el. Mi kellett még a feltalálón kívül?'],['Mert vevő, pénz és munkaerő nélkül a gépekből nem lett volna gyáripar.'],['Mert a gépek nem számítottak, minden ugyanúgy kézzel készült.','A gépek nagyon is számítottak, csak nem voltak elegek önmagukban.']],why:'Kereslet, tőke, munkaerő: a találmányok mellett ez a három feltétel is kellett.'},
+ {k:'say',q:'Mondd el a saját szavaiddal: miért jöttek létre a gyárak Angliában?',pts:['Egyre több textil kellett, a kézi munka nem bírta.','Volt pénz (tőke) gépekre és gyárakra.','A bekerítések miatt sokan kerestek munkát a városban.','A gőzgép tovább gyorsította a gépesítést.']}]}
+];
+
+/* ---------- működés ---------- */
+const KEY='ipari-forradalom-1';let S={u:0,v:-1,miss:0,done:{},txt:''};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const go=(u,v,keep)=>{S.u=u;S.v=v;if(!keep&&v<1)S.miss=0;save();draw();scrollTo(0,0);const h=m.querySelector('h1,h2');h&&(h.tabIndex=-1,h.style.outline='none',h.focus({preventScroll:true}))};
+const shuf=a=>{const b=a.slice();do{for(let i=b.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[b[i],b[j]]=[b[j],b[i]]}}while(b.length>2&&b.every((x,i)=>x===a[i]));return b};
+
+function head(){$('nav').innerHTML=U.map((u,i)=>`<button aria-label="${i+1}. ${u.n}" title="${u.n}" class="${S.done[i]||''}" ${i===S.u&&S.v>-2?'aria-current="step"':''}></button>`).join('');
+ $('nav').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>go(i,-1));
+ const u=U[S.u];$('un').textContent=S.v===-3?'Az első ipari forradalom':S.v===-2?'Kész':u.n;$('uc').textContent=S.v<-1?'':S.v<0?`${S.u+1}/${U.length}`:`Feladat ${S.v+1}/${u.tasks.length}`}
+
+function draw(){head();m.className='';
+ if(S.v===-3)return cover();if(S.v===-2)return end();
+ const u=U[S.u];if(S.v<0){const l=u.learn;m.className='split';
+  m.innerHTML=`<div class="pic" id="pc">${l.pic()}</div><div class="txt"><div class="in"><h2>${u.h}</h2>${l.body}${l.after||''}<button class="go" id="nx">Jöhet a feladat</button></div></div>`;
+  $('nx').onclick=()=>go(S.u,0);l.init&&l.init(h=>{$('pc').innerHTML=h});return}
+ const t=u.tasks[S.v];
+ m.innerHTML=`<div class="txt"><div class="in"><h2>${t.q}</h2><div id="tk" class="in" style="width:100%"></div><div class="fb" id="fb" aria-live="polite"></div><div class="row" id="ac"></div><button class="lnk" id="bk">Vissza a leckéhez</button></div></div>`;
+ $('bk').onclick=()=>go(S.u,-1);({one,ord:drag,mat:drag,sort:drag,say})[t.k](t)}
+
+const fb=(h,g)=>{$('fb').className='fb'+(g?' good':'');$('fb').innerHTML=h};
+const act=(txt,f,c='go')=>{const b=document.createElement('button');b.className=c;b.textContent=txt;b.onclick=f;$('ac').append(b);return b};
+function finish(t,shown){fb((t.k?shown?'Így lett volna jó. ':'Így van! ':'')+(t.why||''),!shown);if(shown)S.miss+=5;$('ac').innerHTML='';$('bk').hidden=true;
+ const u=U[S.u],last=S.v===u.tasks.length-1;if(last)S.done[S.u]=S.miss>2?'again':'ok';save();head();
+ act(!last?'Következő feladat':S.u<U.length-1?`Tovább: ${U[S.u+1].n}`:'Megnézem, hogy ment',()=>!last?go(S.u,S.v+1,1):S.u<U.length-1?go(S.u+1,-1):go(S.u,-2)).focus({preventScroll:true});
+ $('fb').scrollIntoView({block:'nearest'})}
+
+function one(t){const o=shuf(t.o);$('tk').innerHTML=`<div class="opt">${o.map(x=>`<button>${x[0]}</button>`).join('')}</div>`;
+ const bs=[...$('tk').querySelectorAll('button')];bs.forEach((b,i)=>b.onclick=()=>{b.disabled=true;if(o[i][1]){b.className='no';S.miss++;save();fb(o[i][1])}else{b.className='yes';bs.forEach(x=>x.disabled=true);finish(t)}})}
+
+function drag(t){const ord=t.k==='ord',items=ord?t.items.map((x,i)=>[x,i]):t.items,slots=ord?t.items.map((_,i)=>i+1):t.slots,cap=t.k==='sort'?99:1;
+ $('tk').innerHTML=`${S.u<3?`<p class="sm">${ord?'Koppints rájuk a helyes sorrendben.':'Koppints rá, aztán a helyére. Húzhatod is a pöttyöknél fogva.'}</p>`:''}<div class="chips" id="tray"></div><div class="slots ${t.k==='sort'?'two':''}">${slots.map((s,i)=>`<div class="slot ${t.k.slice(0,3)} ${t.yr?'yr':''}" data-i="${i}"><strong>${s}</strong><div class="chips"></div></div>`).join('')}</div>`;
+ const tray=$('tray'),sl=[...$('tk').querySelectorAll('.slot')],box=s=>s.lastElementChild;let sel=null,bad=0,moved=false;
+ const chips=shuf(items).map(([x,to])=>{const b=document.createElement('button');b.className='chip';b.append(x,document.createElement('u'));b.to=to;tray.append(b);return b});
+ const ck=act('Ellenőrzöm',check);
+ const upd=()=>{ck.disabled=tray.children.length>0;chips.forEach(c=>c.setAttribute('aria-pressed',c===sel));sl.forEach(s=>s.classList.toggle('can',!!sel))};
+ const put=(c,s)=>{if(s){if(cap===1&&box(s).firstChild&&box(s).firstChild!==c){const o=box(s).firstChild;if(o.classList.contains('lock'))return;const from=c.closest('.slot');(from?box(from):tray).append(o)}box(s).append(c)}else tray.append(c);sel=null;fb('');upd()};
+ chips.forEach(c=>{
+  c.onclick=e=>{e.stopPropagation();if(moved){moved=false;return}if(c.classList.contains('lock'))return;const s=c.closest('.slot');
+   if(s&&sel&&sel!==c)return put(sel,s);if(s)return put(c,null);
+   if(ord)return put(c,sl.find(s=>!box(s).firstChild));sel=sel===c?null:c;upd()};
+  c.onpointerdown=e=>{moved=false;if(c.classList.contains('lock')||e.button)return;if(e.pointerType!=='mouse'&&e.target.tagName!=='U')return;
+   const r=c.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top,x0=e.clientX,y0=e.clientY;let on=false,ov=null;
+   const mv=ev=>{if(!on&&Math.hypot(ev.clientX-x0,ev.clientY-y0)<7)return;if(!on){on=true;c.style.width=r.width+'px';c.classList.add('drag')}
+     c.style.left=ev.clientX-dx+'px';c.style.top=ev.clientY-dy+'px';const el=document.elementFromPoint(ev.clientX,ev.clientY),n=el&&el.closest('.slot');if(n!==ov){ov&&ov.classList.remove('over');n&&n.classList.add('over');ov=n}
+     if(ev.clientY>innerHeight-70)scrollBy(0,9);else if(ev.clientY<70)scrollBy(0,-9)};
+   const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(!on)return;moved=true;setTimeout(()=>moved=false,60);c.classList.remove('drag');c.style.cssText='';ov&&ov.classList.remove('over');if(ev.type==='pointerup')put(c,ov)};
+   addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)}});
+ sl.forEach((s,i)=>s.onclick=()=>{if(sel)put(sel,s)});
+ const lock=c=>{c.classList.add('lock');c.disabled=true};
+ function check(){const w=chips.filter(c=>+c.closest('.slot').dataset.i!==c.to);chips.filter(c=>!w.includes(c)).forEach(lock);if(!w.length)return finish(t);
+  bad++;S.miss++;save();w.forEach(c=>tray.append(c));upd();fb(`${chips.length-w.length} a helyén van, ${w.length} még nem. ${t.hint}`);tray.scrollIntoView({block:'nearest'});
+  if(bad===2)act('Megmutatom',()=>{chips.forEach(c=>{box(sl[c.to]).append(c);lock(c)});finish(t,1)},'lnk')}
+ upd()}
+
+function say(t){$('tk').innerHTML=`<textarea id="sj" aria-label="A saját magyarázatod" placeholder="Írd le, vagy mondd el hangosan valakinek."></textarea>`;const x=$('sj');x.value=S.txt||'';x.oninput=()=>{S.txt=x.value;save()};
+ act('Megvan, összevetem',()=>{$('ac').innerHTML='';const d=document.createElement('div');d.innerHTML=`<p><strong>Mi volt benne a magyarázatodban? Pipáld ki!</strong></p>`+t.pts.map((p,i)=>`<label class="tick" for="p${i}"><input type="checkbox" id="p${i}"><span>${p}</span></label>`).join('');$('tk').append(d);
+  act('Kész vagyok',()=>{const n=d.querySelectorAll(':checked').length;finish({why:n===t.pts.length?'Mind a négy benne volt, ez teljes magyarázat.':`${n} benne volt a négyből. Ami kimaradt, azt told hozzá, és mondd el még egyszer egyben.`})})})}
+
+function cover(){m.className='split';const c=Object.keys(S.done).length;m.innerHTML=`<div class="pic">${gif('lanc','Gőzgép, bánya és kohó egymás után, nyilakkal összekötve')}</div><div class="txt"><div class="in"><h1>Az első ipari forradalom</h1><p>Hogyan lett a birkalegelőből gyár, és a tűzből mozgás? Tíz rövid egység, mindegyik végén feladat.</p><button class="go" id="st">Kezdem</button></div></div>`;$('st').onclick=()=>go(0,-1)}
+function end(){const all=U.every((_,i)=>S.done[i]),ag=U.filter((_,i)=>S.done[i]!=='ok').length;m.className='split';m.innerHTML=`<div class="pic">${gif('koho','Két munkás olvadt fémet önt')}</div><div class="txt"><div class="in"><h2>${ag?'Ezeket nézd át még egyszer!':'Mindegyik egység megvan!'}</h2><ul class="res">${U.map((u,i)=>`<li><span>${u.n}</span>${S.done[i]==='ok'?'<span class="sm">rendben</span>':`<button class="lnk" data-i="${i}">${S.done[i]?'Átnézem':'Megcsinálom'}</button>`}</li>`).join('')}</ul><button class="lnk" id="re">Elölről kezdem</button></div></div>`;
+ m.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>go(+b.dataset.i,-1));$('re').onclick=()=>{S={u:0,v:-3,miss:0,done:{},txt:''};go(0,-3)}}
+
+const boot=d=>{let o=d&&d.done?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(o&&o.done&&U[o.u])S={...S,...o};else S.v=-3;if(S.v>=U[S.u].tasks.length)S.v=-1;draw()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script></body></html>
